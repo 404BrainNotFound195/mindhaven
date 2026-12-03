@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="violet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>MindHaven</title>
+  <link rel="stylesheet" href="app.css" />
+  <style>
+    body:not(.ready) #app { opacity: 0; }
+    #app { transition: opacity .3s; }
+    .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0e14; color: #8b93a6; font-family: 'Segoe UI', system-ui, sans-serif; transition: opacity .4s; z-index: 9999; }
+    body.ready .boot { opacity: 0; pointer-events: none; }
+    .boot-logo { width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(135deg, #8b5cf6, #22d3ee); margin: 0 auto 16px; animation: pulse 1.2s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(.9); opacity: .7; } }
+  </style>
+</head>
+<body>
+  <div class="boot"><div><div class="boot-logo"></div>Loading MindHaven…</div></div>
+  <div id="app"></div>
+  <script src="app.js"></script>
+</body>
+</html>

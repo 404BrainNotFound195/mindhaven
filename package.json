@@ -1,0 +1,74 @@
+{
+  "name": "mindhaven",
+  "version": "1.0.0",
+  "description": "MindHaven — an offline entertainment & brain-training hub: action, strategy, puzzles, brain training and creative tools.",
+  "main": "src/main/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "node --test tests/*.test.mjs",
+    "dist": "npm run build && electron-builder --win --x64",
+    "dist:dir": "npm run build && electron-builder --win --x64 --dir",
+    "dist:linux-host": "node scripts/package-win.mjs"
+  },
+  "keywords": [],
+  "author": "MindHaven",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "resedit": "^2.0.3",
+    "sql.js": "^1.17.0"
+  },
+  "build": {
+    "appId": "com.mindhaven.app",
+    "productName": "MindHaven",
+    "copyright": "MindHaven",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "build/renderer/**/*",
+      "src/main/**/*",
+      "assets/icon.ico",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MindHaven",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "artifactName": "MindHaven-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "MindHaven-Portable-${version}.${ext}"
+    }
+  },
+  "type": "module"
+}
