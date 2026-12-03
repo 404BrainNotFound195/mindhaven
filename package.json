@@ -68,7 +68,11 @@
     },
     "portable": {
       "artifactName": "MindHaven-Portable-${version}.${ext}"
-    }
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "compression": "maximum"
   },
   "type": "module"
 }
